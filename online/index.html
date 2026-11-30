@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c141b">
+  <meta name="description" content="Repair invoice CSV schemas with real AI header mapping. Keep rows private, verify every value, and download the result.">
+  <title>Last Good / Repair your CSV</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/online.css">
+  <link rel="stylesheet" href="/product.css">
+  <script type="module" src="/online.js"></script>
+</head>
+<body class="online product" data-page="repair" data-engine-state="watching">
+  <header class="online-nav">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">L<span>G</span></span><span>last good<span class="brand-sub">FIX THE SCHEMA. NOT THE TRUTH.</span></span></a>
+    <nav aria-label="Main navigation"><a href="/">Dashboard</a><a href="/repair">Repair workspace</a><a href="/history">Run history</a><a href="/lab">Safety lab</a><a href="/evidence">Evidence</a></nav>
+    <button class="button motion-toggle" id="motion-toggle" aria-pressed="false">Pause motion</button>
+  </header>
+  <main class="online-main">
+    <div class="product-topline"><span>LAST GOOD / REPAIR WORKSPACE</span><a href="/history">Open saved runs &gt;</a></div>
+    <section class="online-hero">
+      <div class="online-hero-copy">
+        <span class="pill neutral">REAL AI MAPPING / YOUR ROWS STAY LOCAL</span>
+        <h1>A broken CSV.<br><span>A verified way forward.</span></h1>
+        <p>Upload an invoice export. Let AI map the column names, check every record in your browser, and download a repaired CSV. No lost rows. No guessed amounts.</p>
+        <div class="hero-facts"><span>01 Upload</span><span>02 Map &amp; verify</span><span>03 Download</span></div>
+      </div>
+      <div class="online-core" aria-hidden="true">
+        <div class="core-scene">
+          <div class="scene-grid"></div><div class="core-halo"></div>
+          <div class="scene-camera">
+            <div class="orbit orbit-one"><span></span></div>
+            <div class="orbit orbit-two"><span></span></div>
+            <div class="core-float"><div class="core-cube">
+              <div class="cube-face cube-front"><span class="core-glyph">LG</span><span class="face-caption">VERIFY FIRST</span></div>
+              <div class="cube-face cube-back"></div><div class="cube-face cube-right"><span class="face-grid"></span></div>
+              <div class="cube-face cube-left"></div><div class="cube-face cube-top"><span class="face-chip"></span></div><div class="cube-face cube-bottom"></div>
+            </div></div>
+            <div class="core-platform platform-top"></div><div class="core-platform platform-bottom"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace-shell panel" aria-labelledby="workspace-heading">
+      <div class="workspace-heading"><div><div class="eyebrow">LIVE REPAIR WORKSPACE</div><h2 id="workspace-heading">Give your data a second chance.</h2></div><span id="phase-badge" class="badge wait">READY FOR A FILE</span></div>
+      <div class="online-steps" aria-label="Workflow progress">
+        <span data-step="input" class="current">1 <b>Select CSV</b></span><span data-step="mapping">2 <b>AI mapping</b></span><span data-step="verification">3 <b>Verify every value</b></span><span data-step="download">4 <b>Download</b></span>
+      </div>
+      <div class="upload-layout">
+        <div id="dropzone" class="dropzone">
+          <span class="upload-symbol" aria-hidden="true">↥</span>
+          <h3 id="file-name">Drop your invoice CSV here</h3>
+          <p id="file-meta">Up to 256 KiB · 1,000 rows · exactly 5 columns</p>
+          <button id="choose-file" class="button primary">Choose a CSV file</button>
+          <input id="file-input" type="file" accept=".csv,text/csv" hidden>
+          <button id="clear-file" class="text-button" hidden>Clear this file</button>
+        </div>
+        <div class="privacy-card">
+          <span class="privacy-icon" aria-hidden="true">◇</span><h3>Only the headers leave your browser.</h3>
+          <p>The AI sees column names—not invoice rows, filenames, customer names, or amounts. Verification and downloads happen on your device.</p>
+          <div class="contract-list"><span>invoice_id</span><span>customer</span><span>amount</span><span>currency</span><span>due_date</span></div>
+          <p class="fine-print">Invoice schema only. No guessing date formats, money separators, or missing values. Nothing is stored in a cloud database.</p>
+        </div>
+      </div>
+      <div class="sample-bar"><span>No file handy? Try a real sample:</span><button data-sample="drift" class="sample-button">Renamed columns</button><button data-sample="ambiguous" class="sample-button">Ambiguous amount</button><button data-sample="approval" class="sample-button">Unfamiliar schema</button></div>
+
+      <section id="input-section" hidden aria-labelledby="input-heading">
+        <div class="subheading"><h3 id="input-heading">Your original data</h3><span id="input-row-count"></span></div>
+        <div id="input-preview" class="table-scroll"></div>
+        <p class="fine-print">Preview shows up to 5 rows. Every row is checked before download.</p>
+        <div class="consent-card">
+          <div><h3>Review exactly what AI will receive</h3><code id="sent-headers"></code></div>
+          <label class="checkbox-label"><input id="consent" type="checkbox"><span>These column names are not sensitive. I consent to sending them to Vercel AI Gateway and Reflection Beam Free. The provider does not promise zero retention or no training.</span></label>
+          <p class="fine-print">Free model only. No paid fallback. Free-tier limits or outages may prevent a run. One request per click; no automatic retries.</p>
+          <div class="history-opt-in">
+            <label class="checkbox-label"><input id="save-history" type="checkbox"><span>Save this run on this device, including the original CSV, filename, output, and receipt. Anyone using this browser profile can open it. Nothing is synced to the cloud.</span></label>
+            <p class="fine-print">Optional; off by default. Up to 25 saved runs, with no automatic deletion. Leaving during a run does not continue it in the background. Reopening requires fresh consent.</p>
+            <p id="history-save-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="process-actions"><button id="process" class="button primary" disabled>Map with AI &amp; verify <span aria-hidden="true">→</span></button><button id="cancel" class="button stop-button" hidden>Cancel run</button><span id="progress-text" role="status" aria-live="polite"></span></div>
+      </section>
+
+      <div id="failure" class="online-error" role="alert" hidden><span class="error-symbol" aria-hidden="true">!</span><div><h3 id="failure-title"></h3><p id="failure-message"></p><code id="failure-code"></code></div></div>
+      <section id="mapping-section" hidden aria-labelledby="mapping-heading">
+        <div class="subheading"><h3 id="mapping-heading">AI-proposed column mapping</h3><span id="model-name"></span></div>
+        <p id="mapping-reason" class="mapping-reason"></p>
+        <div id="online-mapping" class="online-mapping"></div>
+        <div id="approval-section" class="consent-card approval-card" hidden>
+          <h3>New column meanings need your approval.</h3>
+          <p>The model proposed unfamiliar mappings. Compare them against your original data above and correct any mismatches. Approval applies to this exact file only; every data check must still pass.</p>
+          <label class="checkbox-label"><input id="approve-meaning" type="checkbox"><span>I confirm the displayed column meanings for this file.</span></label>
+          <button id="approve" class="button primary" disabled>Confirm mapping &amp; verify</button>
+        </div>
+      </section>
+
+      <section id="result-section" class="result-section" hidden aria-labelledby="result-heading">
+        <div class="result-heading"><div><span class="eyebrow">VERIFIED IN YOUR BROWSER</span><h2 id="result-heading">Same values. Correct contract.</h2></div><span class="result-check" aria-hidden="true">✓</span></div>
+        <div id="proof-metrics" class="proof-metrics"></div>
+        <div class="subheading"><h3>Your repaired CSV</h3><span>Only header names and column order can change</span></div>
+        <div id="output-preview" class="table-scroll"></div>
+        <div id="proof-checks" class="checks"></div>
+        <p id="totals" class="online-totals"></p>
+        <div class="process-actions"><button id="download-csv" class="button primary">↓ Download verified CSV</button><button id="download-receipt" class="button">↓ Download run receipt</button></div>
+        <p class="fine-print">The receipt records this run, AI request, hashes, and browser checks. It is not independently signed. Uniqueness is checked within this file—not across your accounting system. Your original file is never modified.</p>
+      </section>
+      <details id="trace-section" class="trace-section" hidden><summary>Inspect this run's timeline</summary><ol id="timeline"></ol></details>
+    </section>
+
+    <section class="online-bottom">
+      <article><span>01 / A SMALL PERMISSION SURFACE</span><h3>The model proposes. It cannot execute.</h3><p>No shell, payments, arbitrary code, or permission changes. Only a five-column mapping can come back from AI.</p></article>
+      <article><span>02 / NO SUCCESS-SHAPED FALLBACKS</span><h3>An unsafe repair is not a repair.</h3><p>Duplicate IDs, invalid dates, malformed rows, and ambiguous money are blocked. Model failures stay visible.</p></article>
+      <article><span>03 / TWO DIFFERENT PRODUCTS</span><h3>Online repair. Local autonomy.</h3><p>This page processes one file while open. The local app adds an unattended watcher, persistent history, and cross-batch duplicate protection.</p><a href="/setup.txt" download>Get the local setup guide ↗</a></article>
+    </section>
+    <footer><span><b>last good</b> / Autonomy, with receipts.</span><a href="/evidence">Inspect the recorded evaluation evidence ↗</a></footer>
+  </main>
+</body>
+</html>

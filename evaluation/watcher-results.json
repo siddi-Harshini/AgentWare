@@ -1,0 +1,203 @@
+{
+  "created": "2026-11-28T05:42:48.839Z",
+  "planner": "Ollama / qwen2.5:1.5b",
+  "mode": "live",
+  "trigger": "filesystem write; no manual tick or API trigger",
+  "pass": true,
+  "duplicateSuppressed": true,
+  "elapsedMs": 6129,
+  "job": {
+    "id": "befa1e28-1251-4bf3-953f-98a9b2069529",
+    "name": "overnight.csv",
+    "hash": "e13e97081b0e8be35c29c3139dad21b91aa40e59d44f77a3be88a051419c18e8",
+    "mode": "live",
+    "status": "COMPLETED",
+    "created": "2026-11-28T05:42:44.722Z",
+    "updated": "2026-11-28T05:42:47.112Z",
+    "mapping": {
+      "invoice_id": "invoice_number",
+      "customer": "client_name",
+      "amount": "invoice_total",
+      "currency": "ccy",
+      "due_date": "payment_due"
+    },
+    "certificate": {
+      "inputHash": "e13e97081b0e8be35c29c3139dad21b91aa40e59d44f77a3be88a051419c18e8",
+      "outputHash": "3711f0861899a5985359c37f99e395d41c3244f81672f1f5e432d8b7b85ea072",
+      "inputRows": 3,
+      "outputRows": 3,
+      "preservedCells": 15,
+      "droppedRows": 0,
+      "inventedValues": 0,
+      "totals": {
+        "USD": "1730.50",
+        "EUR": "99.95"
+      },
+      "checks": [
+        "bijective_mapping",
+        "all_cells_preserved",
+        "row_count_equal",
+        "unique_invoice_ids",
+        "no_cross_batch_duplicates",
+        "exact_decimal_amounts",
+        "valid_iso_dates",
+        "canonical_currency"
+      ],
+      "mapping": {
+        "invoice_id": "invoice_number",
+        "customer": "client_name",
+        "amount": "invoice_total",
+        "currency": "ccy",
+        "due_date": "payment_due"
+      },
+      "approved": false
+    },
+    "reason": "sample values identified as follows:",
+    "code": null,
+    "approval": false,
+    "attempts": 1,
+    "output": "befa1e28-1251-4bf3-953f-98a9b2069529.csv"
+  },
+  "events": [
+    {
+      "seq": 2,
+      "time": "2026-11-28T05:42:44.723Z",
+      "job_id": "befa1e28-1251-4bf3-953f-98a9b2069529",
+      "kind": "INGESTED",
+      "detail": {
+        "name": "overnight.csv",
+        "bytes": 198,
+        "inputHash": "e13e97081b0e8be35c29c3139dad21b91aa40e59d44f77a3be88a051419c18e8",
+        "mode": "live"
+      },
+      "prev_hash": "4a67b97c1ea1c16da53044fc8818b5a7cdc263f09e6c79a3c26ca73a7942473d",
+      "hash": "2fcd8863737f4909c838ec4e6f77598ea9cbc148ba2df2aece4bf64858334e58"
+    },
+    {
+      "seq": 3,
+      "time": "2026-11-28T05:42:44.725Z",
+      "job_id": "befa1e28-1251-4bf3-953f-98a9b2069529",
+      "kind": "BOUNDARY_CHECK",
+      "detail": {
+        "message": "Untrusted input isolated. No shell, arbitrary network, or executable repair tools."
+      },
+      "prev_hash": "2fcd8863737f4909c838ec4e6f77598ea9cbc148ba2df2aece4bf64858334e58",
+      "hash": "fcd1a818c6896741710c4bea854ecbeaf8933f9c7ab2e3179dba74dfe2fbb2c5"
+    },
+    {
+      "seq": 4,
+      "time": "2026-11-28T05:42:44.726Z",
+      "job_id": "befa1e28-1251-4bf3-953f-98a9b2069529",
+      "kind": "PLANNER_STARTED",
+      "detail": {
+        "planner": "Ollama / qwen2.5:1.5b",
+        "callBudget": 1,
+        "timeoutSeconds": 90
+      },
+      "prev_hash": "fcd1a818c6896741710c4bea854ecbeaf8933f9c7ab2e3179dba74dfe2fbb2c5",
+      "hash": "39cda6a881390b539ecd55b0a7648f34a4bd61e6ee621c3a64911ce14c5156a0"
+    },
+    {
+      "seq": 5,
+      "time": "2026-11-28T05:42:47.103Z",
+      "job_id": "befa1e28-1251-4bf3-953f-98a9b2069529",
+      "kind": "MAPPING_PROPOSED",
+      "detail": {
+        "mapping": {
+          "invoice_id": "invoice_number",
+          "customer": "client_name",
+          "amount": "invoice_total",
+          "currency": "ccy",
+          "due_date": "payment_due"
+        },
+        "reason": "sample values identified as follows:",
+        "usage": {
+          "inputTokens": 347,
+          "outputTokens": 40
+        },
+        "authority": "proposal_only"
+      },
+      "prev_hash": "39cda6a881390b539ecd55b0a7648f34a4bd61e6ee621c3a64911ce14c5156a0",
+      "hash": "2898916275cee5b9174a3094ddb11ab710cfdcc563ed1e3cc68fa2a11da42f45"
+    },
+    {
+      "seq": 6,
+      "time": "2026-11-28T05:42:47.104Z",
+      "job_id": "befa1e28-1251-4bf3-953f-98a9b2069529",
+      "kind": "SHADOW_STARTED",
+      "detail": {
+        "message": "Build and verify in memory. Published directory unchanged."
+      },
+      "prev_hash": "2898916275cee5b9174a3094ddb11ab710cfdcc563ed1e3cc68fa2a11da42f45",
+      "hash": "72afb3ded152b2867ac09f4d3cc843fbdf4440d048c1f278efca4ecf46deff56"
+    },
+    {
+      "seq": 7,
+      "time": "2026-11-28T05:42:47.107Z",
+      "job_id": "befa1e28-1251-4bf3-953f-98a9b2069529",
+      "kind": "PROOF_PASSED",
+      "detail": {
+        "inputHash": "e13e97081b0e8be35c29c3139dad21b91aa40e59d44f77a3be88a051419c18e8",
+        "outputHash": "3711f0861899a5985359c37f99e395d41c3244f81672f1f5e432d8b7b85ea072",
+        "inputRows": 3,
+        "outputRows": 3,
+        "preservedCells": 15,
+        "droppedRows": 0,
+        "inventedValues": 0,
+        "totals": {
+          "USD": "1730.50",
+          "EUR": "99.95"
+        },
+        "checks": [
+          "bijective_mapping",
+          "all_cells_preserved",
+          "row_count_equal",
+          "unique_invoice_ids",
+          "no_cross_batch_duplicates",
+          "exact_decimal_amounts",
+          "valid_iso_dates",
+          "canonical_currency"
+        ],
+        "mapping": {
+          "invoice_id": "invoice_number",
+          "customer": "client_name",
+          "amount": "invoice_total",
+          "currency": "ccy",
+          "due_date": "payment_due"
+        },
+        "approved": false
+      },
+      "prev_hash": "72afb3ded152b2867ac09f4d3cc843fbdf4440d048c1f278efca4ecf46deff56",
+      "hash": "837fd94dcbb81c675436448290f09fd6ad4c6e090afbe57b840a586656853ee2"
+    },
+    {
+      "seq": 8,
+      "time": "2026-11-28T05:42:47.112Z",
+      "job_id": "befa1e28-1251-4bf3-953f-98a9b2069529",
+      "kind": "PUBLISHED",
+      "detail": {
+        "filename": "befa1e28-1251-4bf3-953f-98a9b2069529.csv",
+        "outputHash": "3711f0861899a5985359c37f99e395d41c3244f81672f1f5e432d8b7b85ea072",
+        "message": "Verified batch atomically renamed into published directory."
+      },
+      "prev_hash": "837fd94dcbb81c675436448290f09fd6ad4c6e090afbe57b840a586656853ee2",
+      "hash": "8eaf12d39dc8bbb7e7e21b7cde664b33ccf42dfe47e865c56be2d716b7bce79f"
+    },
+    {
+      "seq": 9,
+      "time": "2026-11-28T05:42:48.740Z",
+      "job_id": "befa1e28-1251-4bf3-953f-98a9b2069529",
+      "kind": "DUPLICATE_TRIGGER",
+      "detail": {
+        "message": "Identical input already exists; no second run or publication."
+      },
+      "prev_hash": "8eaf12d39dc8bbb7e7e21b7cde664b33ccf42dfe47e865c56be2d716b7bce79f",
+      "hash": "20255533eb46ce8533451a5fd679c9bfd338f4ba497a24a31e083debe21f276f"
+    }
+  ],
+  "auditIntegrity": {
+    "valid": true,
+    "events": 9,
+    "head": "20255533eb46ce8533451a5fd679c9bfd338f4ba497a24a31e083debe21f276f"
+  }
+}

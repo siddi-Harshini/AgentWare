@@ -1,0 +1,2 @@
+invoice_id,customer,amount,currency,due_date
+AMB-1,Acme,"1,250",EUR,2026-12-15

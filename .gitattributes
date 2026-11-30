@@ -1,0 +1,2 @@
+# The verifier hashes the published bytes, including CSV record separators.
+/evaluation/*-verified.csv -text

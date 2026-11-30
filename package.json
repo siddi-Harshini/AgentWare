@@ -1,0 +1,21 @@
+{
+  "name": "last-good",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An evidence-gated, local-first data recovery agent for Agentware.",
+  "engines": { "node": ">=24.0.0" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "test": "node --test --test-concurrency=1",
+    "check": "node --check src/server.js && node --check src/engine.js && node --check src/csv.js && node --check src/model.js && node --check public/app.js",
+    "evaluate": "node scripts/evaluate.js",
+    "verify:evidence": "node scripts/verify-evidence.js",
+    "smoke:watcher": "node scripts/watch-smoke.js",
+    "judge": "node scripts/watch-smoke.js --judge",
+    "build:showcase": "node scripts/build-showcase.js",
+    "build:online": "node scripts/build-online.js",
+    "check:online": "node --check online/online.js && node --check online/product.js && node --check online/shell.js && node --check src/browser-history.js && node --check src/browser-lab.js && node --check src/online-service.js && node --check src/contract.js && node --check api/map.js"
+  },
+  "license": "MIT"
+}

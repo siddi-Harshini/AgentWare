@@ -1,0 +1,4 @@
+invoice_number,client_name,invoice_total,ccy,payment_due
+INV-1001,Northstar Studio,1250.00,USD,2026-12-15
+INV-1002,Juniper Labs,480.50,USD,2026-12-18
+INV-1003,"River, Inc.",99.95,EUR,2026-12-20

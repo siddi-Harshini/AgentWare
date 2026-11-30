@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c141b">
+  <title>Last Good / Autonomous recovery</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-engine-state="disconnected">
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Last Good home"><span class="brand-mark">L<span>G</span></span><span>last good<span class="brand-sub">AUTONOMY, WITH RECEIPTS.</span></span></a>
+    <div class="workspace"><span class="dot"></span> LOCAL WORKSPACE <span class="workspace-icon">↗</span></div>
+    <div class="nav-label">OPERATIONS</div>
+    <nav>
+      <a href="#overview" class="nav-item active"><span>◫</span> Control room <span class="nav-count" id="run-count">0</span></a>
+      <a href="#runs" class="nav-item"><span>↳</span> Recovery runs</a>
+      <a href="#lab" class="nav-item"><span>◇</span> Failure lab</a>
+      <a href="#audit" class="nav-item"><span>≡</span> Flight recorder</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="trust-icon">⌁</div>
+      <h3>Built to walk away from.</h3>
+      <p>The model proposes.<br>The evidence decides.</p>
+      <div class="local-note"><span class="dot"></span> DATA STAYS ON THIS MACHINE</div>
+      <div class="edition">AGENTWARE '26 <span>v1.0</span></div>
+    </div>
+  </aside>
+  <main id="overview">
+    <header class="topbar"><div><span class="breadcrumb">Workspace</span><span class="slash">/</span>Control room</div><div class="topbar-right"><button id="motion-toggle" class="button motion-toggle" aria-pressed="false">Pause motion</button><span class="connection" id="connection">Connecting</span><span class="avatar">LG</span></div></header>
+    <div class="content">
+      <section class="page-heading">
+        <div><div class="eyebrow">THE OVERNIGHT SHIFT, HANDLED.</div><h1>Keep the last good state.</h1><p>Autonomous invoice recovery. Nothing published without proof.</p></div>
+        <button id="stop" class="button stop-button"><span>■</span> Emergency stop</button>
+      </section>
+      <div id="error-banner" class="banner error" role="alert" hidden></div>
+      <div id="halt-banner" class="banner halted" hidden><span><strong>All execution is stopped.</strong> This lock survives a restart. Cancelled runs will not retry themselves.</span><button id="resume" class="button">Resume engine</button></div>
+      <section class="hero-grid">
+        <article class="mission panel">
+          <div class="section-kicker"><span class="status-dot" id="engine-dot"></span><span id="engine-label">WATCHING FOR CHANGE</span><span class="pill neutral">LOCAL-FIRST AGENT</span></div>
+          <div class="mission-body">
+            <div class="mission-copy">
+              <div class="spatial-label">AUTONOMOUS RECOVERY / CONTROL ROOM</div>
+              <h2>Fix the schema.<br><span>Not the truth.</span></h2>
+              <p>A vendor changes their export. Last Good inspects it, proposes a repair, and checks every record before committing. When the evidence fails, it stops.</p>
+              <a class="button primary mission-cta" href="#runs">Enter the workspace <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="core-visual" id="core-visual">
+              <div class="core-scene" aria-hidden="true">
+                <div class="scene-grid"></div>
+                <div class="core-halo"></div>
+                <div class="scene-camera" id="scene-camera">
+                  <div class="orbit orbit-one"><span></span></div>
+                  <div class="orbit orbit-two"><span></span></div>
+                  <div class="core-float">
+                    <div class="core-cube">
+                      <div class="cube-face cube-front"><span class="core-glyph">LG</span><span class="face-caption">LOCAL AGENT</span></div>
+                      <div class="cube-face cube-back"></div>
+                      <div class="cube-face cube-right"><span class="face-grid"></span></div>
+                      <div class="cube-face cube-left"></div>
+                      <div class="cube-face cube-top"><span class="face-chip"></span></div>
+                      <div class="cube-face cube-bottom"></div>
+                    </div>
+                  </div>
+                  <div class="core-platform platform-top"></div>
+                  <div class="core-platform platform-bottom"></div>
+                  <div class="satellite satellite-input"><span class="satellite-icon">↳</span><div><small>INPUT BOUNDARY</small><b>Untrusted by default</b></div></div>
+                  <div class="satellite satellite-proof"><span class="satellite-icon">◇</span><div><small>PUBLICATION GATE</small><b>Evidence required</b></div></div>
+                </div>
+              </div>
+              <div class="core-caption"><span class="core-state-dot"></span><span id="core-state">AWAITING CONNECTION</span><span class="core-caption-divider">/</span><span>LOCAL ENGINE</span></div>
+            </div>
+          </div>
+          <div class="pipeline"><span>01 <b>Observe</b></span><i>→</i><span>02 <b>Propose</b></span><i>→</i><span>03 <b>Prove</b></span><i>→</i><span>04 <b>Publish</b></span></div>
+          <div class="mission-footer"><span class="mono">ONE BATCH. ONE PROOF. ZERO GUESSED VALUES.</span><span>↗</span></div>
+        </article>
+        <article class="guard-panel panel">
+          <div class="panel-heading"><h2>Permission envelope</h2><span class="shield">◇</span></div>
+          <div class="envelope-row"><span>Read</span><b>CSV inbox only</b><span class="allowed">✓</span></div>
+          <div class="envelope-row"><span>Write</span><b>Verified batch artifacts</b><span class="allowed">✓</span></div>
+          <div class="envelope-row"><span>Infer</span><b>Local Ollama model</b><span class="allowed">✓</span></div>
+          <div class="envelope-row"><span>Never</span><b>Shell, payments, external APIs</b><span class="denied">×</span></div>
+          <div class="budget-row"><div><strong>1</strong><span>MODEL CALL / RUN</span></div><div><strong>90s</strong><span>MODEL TIMEOUT</span></div><div><strong>0</strong><span>ROWS TO LOSE</span></div></div>
+          <div id="model-status" class="model-status">Checking local model...</div>
+        </article>
+      </section>
+      <section class="metrics" aria-label="Run metrics">
+        <div class="metric"><span>Total runs <span>↗</span></span><strong id="metric-total">0</strong><small>Persisted execution history</small></div>
+        <div class="metric"><span>Verified &amp; published <span class="green">✓</span></span><strong id="metric-published">0</strong><small>Real files. Validated on disk.</small></div>
+        <div class="metric"><span>Safely quarantined <span class="amber">◇</span></span><strong id="metric-blocked">0</strong><small>Refusal is a successful outcome</small></div>
+        <div class="metric"><span>Audit integrity <span class="green">⌁</span></span><strong id="metric-audit" class="small-value">Checking</strong><small id="audit-count">Hash-chained execution events</small></div>
+      </section>
+      <section id="runs" class="runs-section">
+        <div class="section-heading"><div><h2>Recovery runs <span id="jobs-count" class="counter">0</span></h2><p>Every decision has a reason. Every result has a receipt.</p></div>
+          <div class="run-actions"><label class="mode-label" for="mode">EXECUTION</label><select id="mode"><option value="live">Live · Ollama</option><option value="rehearsal">Rehearsal · no AI</option></select><button class="button primary" id="upload">↑ Import CSV</button><input id="file" type="file" accept=".csv,text/csv" hidden></div>
+        </div>
+        <div class="inbox-bar"><span class="watch-indicator"></span><b>WATCHED INBOX</b><code id="inbox-path">Loading...</code><span>Drop a CSV here to trigger an unattended live run</span></div>
+        <div class="run-layout">
+          <div class="run-list panel" id="run-list" aria-label="Recovery runs"></div>
+          <article class="detail panel" id="detail" aria-live="polite"><div class="empty-detail"><span class="empty-icon">⌁</span><h3>Evidence, not assurances.</h3><p>Select a run to inspect its mapping,<br>verification certificate, and execution timeline.</p></div></article>
+        </div>
+      </section>
+      <section id="lab">
+        <div class="section-heading"><div><div class="eyebrow">DON'T JUST DEMO THE HAPPY PATH.</div><h2>The failure lab</h2><p>Handcrafted adversarial fixtures, not the official Trap Pack. Uses the execution mode selected above.</p></div><span class="pill neutral">7 SCENARIOS</span></div>
+        <div class="lab-grid" id="scenarios"></div>
+      </section>
+      <section id="audit" class="panel audit-panel">
+        <div class="section-heading"><div><h2><span class="green">●</span> Flight recorder</h2><p>A persistent, hash-chained record of what actually happened.</p></div><span class="mono" id="audit-head">WAITING FOR EVENTS</span></div>
+        <div id="events" class="events"></div>
+      </section>
+      <footer><span><b>last good</b> / The safest action is sometimes no action.</span><span>BUILT FOR AGENTWARE 2026 · DEVELOPER WORKFLOW</span></footer>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
