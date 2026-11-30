@@ -74,7 +74,7 @@ async function dashboard() {
   const boundary = panel('Two execution environments', 'The web workspace processes one file while open. It is not an overnight cloud agent.');
   boundary.append(node('h3', 'Online workspace'), node('p', 'Only headers reach AI. Provider access is checked when you run a repair; Vercel account verification may be required. No paid fallback.', 'product-copy'));
   boundary.append(node('h3', 'Unattended local agent'), node('p', 'The local engine watches a folder, persists jobs, blocks cross-batch duplicates, and publishes verified CSVs. Run it on your own machine.', 'product-copy'));
-  boundary.append(actions(link('Local setup guide', '/setup.txt'), link('Inspect real local evidence', '/evidence')));
+  boundary.append(actions(link('Watch the unattended run (18s)', '/unattended.webm'), link('Local setup guide', '/setup.txt'), link('Inspect real local evidence', '/evidence')));
   grid.append(recent, boundary);
   content.append(grid);
 }

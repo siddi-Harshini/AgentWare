@@ -2,6 +2,8 @@
 
 **Fix the schema. Not the truth.**
 
+[Live website](https://last-good-agentware.vercel.app/) · [Watch an unattended local run (18 seconds)](https://last-good-agentware.vercel.app/unattended.webm) · [Official Trap Pack results](tests/trap-pack/RESULTS.md)
+
 A local-first, autonomous invoice-import recovery agent for the **Agentware Developer Workflow track**. A vendor renames their CSV columns overnight. Last Good watches an inbox, asks a local LLM to propose a mapping, verifies every record, and publishes a real canonical CSV. If repair requires guessing, dropping data, or accepting conflicting records, it stops.
 
 **The model proposes. The evidence decides.**
@@ -163,7 +165,7 @@ npm run verify:evidence
 - Re-running evaluations replaces their synthetic reports. Real operational data stays in ignored `data`.
 - `smoke:watcher` tests the real timer-driven, file-drop workflow with Ollama in an isolated directory, then verifies a duplicate delivery is suppressed. It saves its evidence separately.
 
-**These are not the official Trap Pack results.** Obtain the pack through the official event channel, run the applicable CSV cases, and retain the actual results before submitting. Do not relabel handcrafted tests as official results. The unknown-schema evaluation expects a pause at approval; it does not claim unattended publication for that case.
+The seven handcrafted scenarios are separate from the [official Trap Pack run and traces](tests/trap-pack/RESULTS.md). The unknown-schema evaluation expects a pause at approval; it does not claim unattended publication for that case.
 
 The flight recorder uses an unkeyed SHA-256 chain. An exported trusted head can reveal changes to older events; the chain alone cannot prevent a local administrator from rewriting the whole database or truncating it and generating a new chain. See [architecture and threat model](docs/architecture.md).
 

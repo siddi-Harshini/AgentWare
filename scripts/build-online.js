@@ -26,6 +26,7 @@ export function buildOnline(destination = path.join(project, 'online-deploy')) {
     ['online/help.js', 'public/help.js'],
     ['online/product.js', 'public/product.js'],
     ['online/product.css', 'public/product.css'],
+    ['evaluation/unattended.webm', 'public/unattended.webm'],
     ['src/browser-history.js', 'public/history-store.js'],
     ['src/browser-lab.js', 'public/browser-lab.js'],
     ['src/fixtures.js', 'public/fixtures.js'],

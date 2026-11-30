@@ -1,5 +1,7 @@
 # The invoice column that wasn't there
 
+[View the live website](https://last-good-agentware.vercel.app/) · [Watch the local agent repair an import](https://last-good-agentware.vercel.app/unattended.webm)
+
 A vendor can break an overnight invoice import without changing a single invoice. Rename `amount` to `invoice_total` and the money is still there, but the importer no longer knows where to look. Last Good, built for the Hackathon Raptors [Agentware](https://agentwarehack.com/) Developer Workflow track, watches for files like this and repairs their column mappings.
 
 In an early local test, the model proposed a source column name that wasn't in the file. It was a plausible answer to the wrong question: what *would* someone call this column? The importer needed an answer to a much narrower question: which of these five columns is it? No money moved; this was a test with synthetic invoices. But it exposed a bad assumption: a well-formed mapping isn't necessarily a mapping of the file in front of you.

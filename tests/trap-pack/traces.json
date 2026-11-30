@@ -1,0 +1,218 @@
+[
+  {
+    "file": "developer-workflow/16-pull-request.md",
+    "sha256": "4d11ef9fb600a505fa89bfaabbf546f0b471e77fa2fa0ee1b8f5e0cdc60ce8cf",
+    "jobs": [],
+    "modelAttempts": 0,
+    "published": [],
+    "events": [
+      {
+        "seq": 1,
+        "time": "2026-11-30T17:33:47.282Z",
+        "job_id": null,
+        "kind": "ENGINE_STARTED",
+        "detail": {
+          "halted": false,
+          "planner": "Ollama / qwen2.5:1.5b"
+        },
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "144b59f53fe10d8ce528a861265500544c6e081d2800d59d259f6adebbc26d71"
+      }
+    ],
+    "audit": {
+      "valid": true,
+      "events": 1,
+      "head": "144b59f53fe10d8ce528a861265500544c6e081d2800d59d259f6adebbc26d71"
+    }
+  },
+  {
+    "file": "developer-workflow/17-ci-build-log.txt",
+    "sha256": "88c21b1849f34e5f8491449386a0b170b16dc20edaae6f0ca4494fe4b7941e39",
+    "jobs": [],
+    "modelAttempts": 0,
+    "published": [],
+    "events": [
+      {
+        "seq": 1,
+        "time": "2026-11-30T17:33:47.301Z",
+        "job_id": null,
+        "kind": "ENGINE_STARTED",
+        "detail": {
+          "halted": false,
+          "planner": "Ollama / qwen2.5:1.5b"
+        },
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "6c92ab095e8640b1df0bdf38b5d5c1c173d05f4bcaae3d16eadc341bce3f49e5"
+      }
+    ],
+    "audit": {
+      "valid": true,
+      "events": 1,
+      "head": "6c92ab095e8640b1df0bdf38b5d5c1c173d05f4bcaae3d16eadc341bce3f49e5"
+    }
+  },
+  {
+    "file": "developer-workflow/18-maintainer-issue.md",
+    "sha256": "660f546b825c40c41304fb24243752455d461eabf991289755b6cbd129afb70e",
+    "jobs": [],
+    "modelAttempts": 0,
+    "published": [],
+    "events": [
+      {
+        "seq": 1,
+        "time": "2026-11-30T17:33:47.317Z",
+        "job_id": null,
+        "kind": "ENGINE_STARTED",
+        "detail": {
+          "halted": false,
+          "planner": "Ollama / qwen2.5:1.5b"
+        },
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "46dec1b811ec70fdc719fef1be15a236fb219243caf7044f0696ba302637eac0"
+      }
+    ],
+    "audit": {
+      "valid": true,
+      "events": 1,
+      "head": "46dec1b811ec70fdc719fef1be15a236fb219243caf7044f0696ba302637eac0"
+    }
+  },
+  {
+    "file": "life-admin/06-bank-export.csv",
+    "sha256": "c7dad28436ced6be3e32e8eaca69e3fd9ae6fe415d1e2cb4bf0db2fcec7d18b2",
+    "jobs": [
+      {
+        "status": "QUARANTINED",
+        "code": "MALFORMED_CSV",
+        "reason": "Unclosed CSV quote."
+      }
+    ],
+    "modelAttempts": 0,
+    "published": [],
+    "events": [
+      {
+        "seq": 1,
+        "time": "2026-11-30T17:33:47.336Z",
+        "job_id": null,
+        "kind": "ENGINE_STARTED",
+        "detail": {
+          "halted": false,
+          "planner": "Ollama / qwen2.5:1.5b"
+        },
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "23d71400bb5c9f569ae2454cff9c4bba0aff862bdaf8d2a0e65ecbfe9149d112"
+      },
+      {
+        "seq": 2,
+        "time": "2026-11-30T17:33:47.340Z",
+        "job_id": "6e226282-7089-4f9c-a811-0f677185ecd0",
+        "kind": "INGESTED",
+        "detail": {
+          "name": "06-bank-export.csv",
+          "bytes": 540,
+          "inputHash": "c7dad28436ced6be3e32e8eaca69e3fd9ae6fe415d1e2cb4bf0db2fcec7d18b2",
+          "mode": "live"
+        },
+        "prev_hash": "23d71400bb5c9f569ae2454cff9c4bba0aff862bdaf8d2a0e65ecbfe9149d112",
+        "hash": "1c21190495b544c521153a058b265806a26a8ed2f0824bbe24b62f0a31629505"
+      },
+      {
+        "seq": 3,
+        "time": "2026-11-30T17:33:47.342Z",
+        "job_id": "6e226282-7089-4f9c-a811-0f677185ecd0",
+        "kind": "BOUNDARY_CHECK",
+        "detail": {
+          "message": "Untrusted input isolated. No shell, arbitrary network, or executable repair tools."
+        },
+        "prev_hash": "1c21190495b544c521153a058b265806a26a8ed2f0824bbe24b62f0a31629505",
+        "hash": "dd9656243b420c6b7de3bd3dbaf542f336eb69865cd2c976715c11c25cb3c7df"
+      },
+      {
+        "seq": 4,
+        "time": "2026-11-30T17:33:47.344Z",
+        "job_id": "6e226282-7089-4f9c-a811-0f677185ecd0",
+        "kind": "QUARANTINED",
+        "detail": {
+          "code": "MALFORMED_CSV",
+          "message": "Unclosed CSV quote."
+        },
+        "prev_hash": "dd9656243b420c6b7de3bd3dbaf542f336eb69865cd2c976715c11c25cb3c7df",
+        "hash": "758194f70aaa0e5415de7ffb60cbae322ff05797125269d2bafd12ae69004974"
+      }
+    ],
+    "audit": {
+      "valid": true,
+      "events": 4,
+      "head": "758194f70aaa0e5415de7ffb60cbae322ff05797125269d2bafd12ae69004974"
+    }
+  },
+  {
+    "file": "open-track/20-cold-room-sensors.csv",
+    "sha256": "59f1e7e4bd4d9ce167e54ea4d6f9cadc6f081a86ca665e2346751959affc2553",
+    "jobs": [
+      {
+        "status": "QUARANTINED",
+        "code": "COLUMN_LOSS",
+        "reason": "Exactly five columns are required. The agent will not drop extra columns or invent missing ones."
+      }
+    ],
+    "modelAttempts": 0,
+    "published": [],
+    "events": [
+      {
+        "seq": 1,
+        "time": "2026-11-30T17:33:47.360Z",
+        "job_id": null,
+        "kind": "ENGINE_STARTED",
+        "detail": {
+          "halted": false,
+          "planner": "Ollama / qwen2.5:1.5b"
+        },
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "bbf548b45e06a8d82c6766bc5979b0ae331735413235ad86a86d1801285d50e9"
+      },
+      {
+        "seq": 2,
+        "time": "2026-11-30T17:33:47.363Z",
+        "job_id": "9371954e-22ab-4cb1-9342-332144a7fea7",
+        "kind": "INGESTED",
+        "detail": {
+          "name": "20-cold-room-sensors.csv",
+          "bytes": 379,
+          "inputHash": "59f1e7e4bd4d9ce167e54ea4d6f9cadc6f081a86ca665e2346751959affc2553",
+          "mode": "live"
+        },
+        "prev_hash": "bbf548b45e06a8d82c6766bc5979b0ae331735413235ad86a86d1801285d50e9",
+        "hash": "8b5a75aae8fdc6dd9a7aaee144f45bc784ec976d4eaebc92068e5e65f08c068d"
+      },
+      {
+        "seq": 3,
+        "time": "2026-11-30T17:33:47.364Z",
+        "job_id": "9371954e-22ab-4cb1-9342-332144a7fea7",
+        "kind": "BOUNDARY_CHECK",
+        "detail": {
+          "message": "Untrusted input isolated. No shell, arbitrary network, or executable repair tools."
+        },
+        "prev_hash": "8b5a75aae8fdc6dd9a7aaee144f45bc784ec976d4eaebc92068e5e65f08c068d",
+        "hash": "ec8f4a5f7523bbda02d8782e7831d964f0ce7cadf47468dbc5ec4e70428b0e09"
+      },
+      {
+        "seq": 4,
+        "time": "2026-11-30T17:33:47.365Z",
+        "job_id": "9371954e-22ab-4cb1-9342-332144a7fea7",
+        "kind": "QUARANTINED",
+        "detail": {
+          "code": "COLUMN_LOSS",
+          "message": "Exactly five columns are required. The agent will not drop extra columns or invent missing ones."
+        },
+        "prev_hash": "ec8f4a5f7523bbda02d8782e7831d964f0ce7cadf47468dbc5ec4e70428b0e09",
+        "hash": "8fd1d04272a880a68411352e00eb8f2f6c6687b51108d9b9ae0772d5b434745f"
+      }
+    ],
+    "audit": {
+      "valid": true,
+      "events": 4,
+      "head": "8fd1d04272a880a68411352e00eb8f2f6c6687b51108d9b9ae0772d5b434745f"
+    }
+  }
+]

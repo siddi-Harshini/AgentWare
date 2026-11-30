@@ -14,14 +14,14 @@
 - [x] Public upload/preview workspace and header-only AI endpoint at https://last-good-agentware.vercel.app, with explicit model errors and no simulated fallback.
 - [x] Five connected product pages, opt-in on-device history with re-verification/deletion, interactive no-AI Safety Lab, and independent recorded-audit checking.
 - [x] Read-only historical evidence at https://last-good-agentware.vercel.app/showcase, labeled separately from new execution.
+- [x] [Official Trap Pack results and traces](../tests/trap-pack/RESULTS.md): three unsupported files ignored, two CSVs quarantined before inference.
+- [x] [Uncut 17.5-second local run](https://last-good-agentware.vercel.app/unattended.webm): live judge output, filesystem trigger, Ollama inference, verified output and duplicate suppression. Recorded from an anonymous clean clone on a machine with the model already installed.
 
 ## Still required before submitting
 
 - [ ] Submit by **November 30, 2026, 18:00 UTC (11:30 PM IST)** per the [official brief](https://agentwarehack.com/brief/); check organizer announcements for changes. Confirm every member registered individually. One person submits for the team.
-- [ ] Run the [official Trap Pack](https://agentwarehack.com/trap-pack/), starting with Developer Workflow. Keep `EXPECTED.md` and `manifest.json` out of the agent's context. Commit actual outcomes; current handcrafted fixtures are **not** that pack.
 - [ ] Have a teammate or another machine reproduce setup and the real unattended workflow.
 - [ ] Run `npm test`, `npm run evaluate`, `node scripts/evaluate.js --live`, `npm run smoke:watcher`, and `npm run verify:evidence` on the submitted version.
-- [ ] Record a maximum-three-minute video showing one complete, unattended, real-model execution.
 - [ ] Confirm an anonymous judge can clone [the submission repository](https://github.com/siddi-Harshini/AgentWare) and reproduce the run from the submitted revision.
 - [ ] Review staged files for actual customer data, runtime state, local paths, credentials, and accidental model files. Include only synthetic examples/evaluation artifacts.
 - [ ] Include a truthful limitations section and explain what each test proves.
