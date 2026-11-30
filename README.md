@@ -169,7 +169,6 @@ The flight recorder uses an unkeyed SHA-256 chain. An exported trusted head can 
 
 ## Demo and submission
 
-- [Three-minute demo script](docs/demo.md)
 - [Architecture, permissions, and failure modes](docs/architecture.md)
 - [Online boundaries and private agent-backend deployment plan](docs/cloud-plan.md) — the private unattended backend is not deployed
 - [Submission checklist](docs/submission.md)

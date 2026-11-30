@@ -8,7 +8,7 @@
 - [x] Hash-chained audit, input/output hashes, verification certificates.
 - [x] Automated tests and handcrafted adversarial evaluation.
 - [x] Rehearsal and real-model runs labeled separately.
-- [x] Architecture, permissions, limitations, setup, and demo script.
+- [x] Architecture, permissions, limitations, and setup.
 - [x] MIT license.
 - [x] Cloud deployment plan without provisioning.
 - [x] Public upload/preview workspace and header-only AI endpoint at https://last-good-agentware.vercel.app, with explicit model errors and no simulated fallback.

@@ -9,4 +9,4 @@
 
 **Limits:** This is a single-operator loopback application, not an OS sandbox. The local model sees headers and sample rows. CSV publication and the SQLite commit are not one transaction. Stop cannot undo a completed write, interrupt synchronous work mid-instruction, or guarantee an already-running provider computation ends immediately. The audit is unsigned: someone controlling the database could rewrite the chain. Passing handcrafted tests does not establish official Trap Pack performance.
 
-See the [threat model and crash recovery notes](docs/architecture.md) and [full demo procedure](docs/demo.md).
+See the [threat model and crash recovery notes](docs/architecture.md).
